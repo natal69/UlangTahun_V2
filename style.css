@@ -54,7 +54,8 @@ body {
 .content-wrapper {
     text-align: center;
     padding: 20px;
-    max-width: 600px;
+    max-width: 90%; /* Dibuat persentase biar responsif */
+    width: 600px;
 }
 
 .icon-top {
@@ -224,7 +225,7 @@ body {
     z-index: 100;
 }
 
-/* --- Animasi Dekorasi Jatuh (VERSI ABADI + LOPE-LOPE) --- */
+/* --- Animasi Dekorasi Jatuh --- */
 #decorations {
     position: fixed;
     top: 0;
@@ -243,7 +244,7 @@ body {
     background: #ff80b3;
     border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
     box-shadow: inset -5px -5px 0 rgba(0,0,0,0.1);
-    animation: fallBalloon linear infinite; /* Infinite loop */
+    animation: fallBalloon linear infinite;
 }
 
 .balloon::after {
@@ -270,13 +271,12 @@ body {
 .streamer {
     position: absolute;
     border-radius: 3px;
-    animation: fallStreamer linear infinite; /* Infinite loop */
+    animation: fallStreamer linear infinite;
 }
 
-/* Tambahan CSS Lope-lope */
 .heart {
     position: absolute;
-    font-size: 1.5rem; /* Ukuran dasar emoji hati */
+    font-size: 1.5rem;
     animation: fallHeart linear infinite;
     user-select: none;
 }
@@ -294,7 +294,6 @@ body {
     100% { top: 105vh; transform: rotate(720deg) translateX(50px); opacity: 0; }
 }
 
-/* Animasi khusus Lope-lope biar goyang-goyang estetik pas turun */
 @keyframes fallHeart {
     0% { top: -60px; transform: translateX(0) scale(1) rotate(0deg); opacity: 0; }
     10% { opacity: 1; }
@@ -303,17 +302,42 @@ body {
     100% { top: 105vh; transform: translateX(-30px) scale(1) rotate(-15deg); opacity: 0; }
 }
 
-/* Responsivitas untuk mobile */
-@media (max-width: 600px) {
+/* =========================================
+   MEDIA QUERIES (RESPONSIVITAS UNTUK HP)
+   ========================================= */
+
+/* Untuk layar Tablet & Layar HP besar (lebar maks 768px) */
+@media (max-width: 768px) {
     .title-dark { font-size: 2rem; }
-    .main-photo {
-        width: 220px;
-        height: 220px;
-    }
-    .photo-wrapper {
-        gap: 10px;
-    }
-    .dancer {
-        width: 50px; 
+    .description { font-size: 0.95rem; }
+    .main-photo { width: 250px; height: 250px; }
+    .dancer { width: 60px; }
+    .quote-card { padding: 20px; width: 90%; }
+    #quote-text { font-size: 1.1rem; }
+    .subtitle { font-size: 1rem; }
+}
+
+/* Untuk layar HP standar/kecil (lebar maks 480px) */
+@media (max-width: 480px) {
+    .title-dark { font-size: 1.7rem; margin-bottom: 10px; }
+    .description { font-size: 0.85rem; margin-bottom: 20px; }
+    .main-container { padding: 40px 15px; }
+    
+    .photo-wrapper { gap: 10px; margin-bottom: 30px; }
+    .main-photo { width: 200px; height: 200px; border-width: 3px; }
+    .dancer { width: 45px; } /* GIF joget otomatis mengecil */
+    
+    .quote-card { padding: 15px; border-radius: 15px; }
+    #quote-text { font-size: 0.95rem; margin-bottom: 15px; }
+    
+    .btn-orange { padding: 12px 30px; font-size: 1rem; }
+    
+    /* Tombol musik dibikin sedikit lebih kecil & geser biar nggak kepencet nggak sengaja */
+    .btn-audio { 
+        width: 45px; 
+        height: 45px; 
+        font-size: 1.1rem; 
+        bottom: 20px; 
+        right: 20px; 
     }
 }
