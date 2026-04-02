@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kejutan Spesial Buat Debby</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="decorations"></div>
+
+    <section id="intro-screen" class="screen active">
+        <div class="content-wrapper">
+            <div class="icon-top">🎉</div>
+            <h1 class="title-dark">Ada Kejutan Spesial<br>Untukmu</h1>
+            <div class="stars">✨ 🎁 ✨</div>
+            <p class="description">
+                Di hari istimewa ini, ada sesuatu yang spesial telah disiapkan<br>untukmu.<br>
+                Klik tombol di bawah untuk membuka hadiahmu 🎁
+            </p>
+            <button id="btn-buka" class="btn-orange">
+                🎁 Buka Kejutan ✨
+            </button>
+            <p class="footer-text">Dibuat dengan ❤️ khusus untukmu</p>
+        </div>
+    </section>
+
+    <section id="main-screen" class="screen hidden">
+        <div class="main-container">
+            <h1 class="title-dark">Selamat Ulang Tahun<br>Debby ✨</h1>
+            <div class="subtitle">🎂 Semoga hari spesialmu penuh dengan kebahagiaan ✨</div>
+
+            <div class="photo-wrapper">
+                <img src="joget-kiri.gif" alt="Joget" class="dancer left-dancer"> 
+                
+                <div class="photo-container">
+                    <img src="image.png" alt="Foto Spesial" class="main-photo">
+                </div>
+                
+                <img src="joget-kanan.gif" alt="Joget" class="dancer right-dancer">
+            </div>
+
+            <div class="quote-card">
+                <p id="quote-text">Setiap momen bersamamu adalah anugerah yang berharga 🌟</p>
+                <div class="slider-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+            
+            <p class="footer-text-main">Dibuat dengan ❤️ khusus untukmu</p>
+        </div>
+
+        <button id="btn-audio" class="btn-audio">🔇</button>
+        <audio id="bg-music" loop>
+            <source src="lagu-romantis.mp3" type="audio/mpeg">
+        </audio>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

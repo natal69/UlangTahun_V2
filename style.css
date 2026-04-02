@@ -1,0 +1,319 @@
+/* --- Variabel & Reset Dasar --- */
+:root {
+    --bg-gradient: linear-gradient(135deg, #FFF9F0, #FDF0E6);
+    --text-dark: #1E293B;
+    --text-gray: #475569;
+    --orange-primary: #F97316;
+    --orange-hover: #EA580C;
+    --card-bg: rgba(255, 255, 255, 0.85);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- Pengaturan Layar (SPA Logic) --- */
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+}
+
+.active {
+    opacity: 1;
+    transform: translateY(0);
+    z-index: 10;
+    position: relative;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    z-index: -1;
+    pointer-events: none;
+    position: absolute;
+}
+
+/* --- Desain Halaman 1 (Intro) --- */
+.content-wrapper {
+    text-align: center;
+    padding: 20px;
+    max-width: 600px;
+}
+
+.icon-top {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.title-dark {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.stars {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+.btn-orange {
+    background-color: var(--orange-primary);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-orange:hover {
+    background-color: var(--orange-hover);
+    transform: scale(1.05);
+}
+
+.footer-text {
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: #94A3B8;
+}
+
+/* --- Desain Halaman 2 (Main) --- */
+.main-container {
+    width: 100%;
+    max-width: 900px;
+    padding: 60px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    margin-bottom: 30px;
+}
+
+/* Tata Letak Foto & GIF Joget */
+.photo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.photo-container {
+    margin-bottom: 0;
+}
+
+.main-photo {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 5px solid white;
+}
+
+/* Pengaturan GIF Joget */
+.dancer {
+    width: 80px; 
+    height: auto;
+    animation: jogetAsik 0.8s infinite alternate ease-in-out; 
+}
+
+.right-dancer {
+    animation-delay: 0.4s;
+}
+
+@keyframes jogetAsik {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-15px) scale(1.05); }
+}
+
+/* Komponen Card Quotes */
+.quote-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    margin: 0 auto 30px auto;
+    width: 100%;
+    max-width: 600px;
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+#quote-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    transition: opacity 0.5s ease;
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #CBD5E1;
+    transition: background-color 0.3s, width 0.3s;
+}
+
+.dot.active {
+    background-color: var(--orange-primary);
+    width: 25px;
+    border-radius: 5px;
+}
+
+.footer-text-main {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #94A3B8;
+}
+
+.btn-audio {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 100;
+}
+
+/* --- Animasi Dekorasi Jatuh (VERSI ABADI + LOPE-LOPE) --- */
+#decorations {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.balloon {
+    position: absolute;
+    width: 40px;
+    height: 50px;
+    background: #ff80b3;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    box-shadow: inset -5px -5px 0 rgba(0,0,0,0.1);
+    animation: fallBalloon linear infinite; /* Infinite loop */
+}
+
+.balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 7px solid #ff80b3;
+}
+
+.balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    width: 1px;
+    height: 25px;
+    background: rgba(0,0,0,0.3);
+}
+
+.streamer {
+    position: absolute;
+    border-radius: 3px;
+    animation: fallStreamer linear infinite; /* Infinite loop */
+}
+
+/* Tambahan CSS Lope-lope */
+.heart {
+    position: absolute;
+    font-size: 1.5rem; /* Ukuran dasar emoji hati */
+    animation: fallHeart linear infinite;
+    user-select: none;
+}
+
+@keyframes fallBalloon {
+    0% { top: -110px; transform: translateX(0) rotate(-5deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 105vh; transform: translateX(-20px) rotate(-5deg); opacity: 0; }
+}
+
+@keyframes fallStreamer {
+    0% { top: -60px; transform: rotate(0deg) translateX(0); opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 105vh; transform: rotate(720deg) translateX(50px); opacity: 0; }
+}
+
+/* Animasi khusus Lope-lope biar goyang-goyang estetik pas turun */
+@keyframes fallHeart {
+    0% { top: -60px; transform: translateX(0) scale(1) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    50% { transform: translateX(30px) scale(1.2) rotate(15deg); }
+    90% { opacity: 1; }
+    100% { top: 105vh; transform: translateX(-30px) scale(1) rotate(-15deg); opacity: 0; }
+}
+
+/* Responsivitas untuk mobile */
+@media (max-width: 600px) {
+    .title-dark { font-size: 2rem; }
+    .main-photo {
+        width: 220px;
+        height: 220px;
+    }
+    .photo-wrapper {
+        gap: 10px;
+    }
+    .dancer {
+        width: 50px; 
+    }
+}
